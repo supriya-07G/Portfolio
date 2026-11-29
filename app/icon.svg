@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Supriya Gali</title>
+  <style>
+    .bg { fill: #0c0e19; }
+    .ring { stroke: #cbb7ff; }
+    .ink { stroke: #cbb7ff; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #f8f3ea; }
+      .ring { stroke: #523978; }
+      .ink { stroke: #523978; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="16" />
+  <!-- Simplified heavier circular swash for 16px-32px legibility -->
+  <path
+    class="ring"
+    d="M 50 18 C 44 10 31 8 20 12 C 10 16 7 28 11 39 C 15 50 28 54 40 50 C 49 47 55 37 54 26 C 53 19 47 13 40 12 C 47 11 54 13 58 18"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Simplified calligraphic "S" -->
+  <path
+    class="ink"
+    d="M 30 22 C 26 19 20 20 19 24 C 18 28 24 30 27 32 C 31 34 31 40 26 42 C 21 44 16 41 16 37"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Simplified calligraphic "g" -->
+  <path
+    class="ink"
+    d="M 43 29 C 40 27 35 28 34 32 C 33 36 37 39 41 37 C 43 36 44 33 44 29 L 42 43 C 41 48 35 49 32 46"
+    stroke-width="3.1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
