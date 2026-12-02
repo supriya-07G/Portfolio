@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { withBasePath } from '../content/profile';
 
 type Mode = 'day' | 'night';
 
@@ -45,14 +46,14 @@ function BackdropLayer({ mode, active, paused, allowVideo }: LayerProps) {
     >
       <div
         className="backdrop-poster"
-        style={{ backgroundImage: `url('/backgrounds/${mode}.webp')` }}
+        style={{ backgroundImage: `url('${withBasePath(`/backgrounds/${mode}.webp`)}')` }}
       />
       {allowVideo && !videoFailed && (
         <video
           ref={videoRef}
           className="backdrop-video"
-          src={`/backgrounds/${mode}.mp4`}
-          poster={`/backgrounds/${mode}.webp`}
+          src={withBasePath(`/backgrounds/${mode}.mp4`)}
+          poster={withBasePath(`/backgrounds/${mode}.webp`)}
           muted
           loop
           playsInline

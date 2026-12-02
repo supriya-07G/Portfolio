@@ -82,6 +82,13 @@ export interface CertificationItem {
   href?: string;
 }
 
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+export function withBasePath(assetPath: string): string {
+  if (!assetPath.startsWith('/') || !basePath) return assetPath;
+  return `${basePath}${assetPath}`;
+}
+
 export const profile: Profile = {
   name: 'Supriya Gali',
   email: 'g.supriya5492@gmail.com',
@@ -89,7 +96,7 @@ export const profile: Profile = {
   github: 'https://github.com/supriya-07G',
   linkedin: 'https://www.linkedin.com/in/supriya-g-977388367',
   credly: 'https://www.credly.com/users/supriya-gali',
-  resumeUrl: '/resume.pdf',
+  resumeUrl: withBasePath('/resume.pdf'),
 };
 
 export const heroContent = {
