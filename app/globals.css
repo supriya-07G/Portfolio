@@ -1110,11 +1110,7 @@ html[data-theme='light'] .skill-item.is-active .skill-icon-wrap {
 }
 
 .contact-eyebrow {
-  color: #fb7185;
-}
-
-html[data-theme='light'] .contact-eyebrow {
-  color: #be123c;
+  color: var(--accent);
 }
 
 .contact-card {
@@ -1122,8 +1118,8 @@ html[data-theme='light'] .contact-eyebrow {
   border-radius: 24px;
   border: 1px solid var(--line-strong);
   background:
-    radial-gradient(540px circle at 12% 20%, rgba(255, 107, 91, 0.12), transparent 60%),
-    radial-gradient(540px circle at 88% 35%, rgba(167, 139, 250, 0.14), transparent 60%),
+    radial-gradient(560px circle at 12% 20%, var(--accent-soft), transparent 60%),
+    radial-gradient(520px circle at 88% 80%, var(--gold-soft), transparent 60%),
     var(--panel);
   padding: 48px 44px;
   box-shadow: var(--shadow-card);
@@ -2257,14 +2253,7 @@ footer a:focus-visible {
 
 .contact-heading-gradient {
   display: inline-block;
-  background: linear-gradient(95deg, #ff6b5b 0%, #e86aa7 48%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-html[data-theme='light'] .contact-heading-gradient {
-  background: linear-gradient(95deg, #d9483b 0%, #a23982 52%, #5b3cc4 100%);
+  background: linear-gradient(95deg, var(--accent-strong) 0%, var(--accent) 48%, var(--gold) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2293,20 +2282,20 @@ html[data-theme='light'] .contact-heading-gradient {
   min-height: 46px;
   padding: 12px 26px;
   border-radius: 12px;
-  background: linear-gradient(110deg, #ff6b4a 0%, #e65c8a 52%, #9a6bff 100%);
-  color: #ffffff;
+  background: linear-gradient(115deg, var(--accent) 0%, var(--gold) 100%);
+  color: var(--bg);
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  box-shadow: 0 10px 28px -10px rgba(230, 92, 138, 0.65);
+  box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--accent) 60%, transparent);
   transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 
 .contact-btn-mail:hover,
 .contact-btn-mail:focus-visible {
   transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow: 0 14px 32px -10px rgba(230, 92, 138, 0.8);
+  filter: brightness(1.07);
+  box-shadow: 0 16px 34px -12px color-mix(in srgb, var(--accent) 72%, transparent);
 }
 
 .contact-btn-copy {
@@ -2317,7 +2306,7 @@ html[data-theme='light'] .contact-heading-gradient {
   padding: 12px 24px;
   border-radius: 12px;
   border: 1px solid var(--line-strong);
-  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  background: color-mix(in srgb, var(--panel-solid) 90%, transparent);
   color: var(--fg);
   font-size: 14.5px;
   font-weight: 600;
@@ -2343,7 +2332,7 @@ html[data-theme='light'] .contact-heading-gradient {
 
 .contact-email-mono:hover,
 .contact-email-mono:focus-visible {
-  color: var(--fg);
+  color: var(--accent);
 }
 
 .contact-right {
@@ -2369,8 +2358,8 @@ html[data-theme='light'] .contact-heading-gradient {
 
 .contact-social-card:hover,
 .contact-social-card:focus-visible {
-  border-color: color-mix(in srgb, #67e8f9 45%, var(--line-strong));
-  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+  background: color-mix(in srgb, var(--panel-solid) 92%, var(--accent-soft));
   transform: translateY(-2px);
 }
 
@@ -2384,16 +2373,12 @@ html[data-theme='light'] .contact-heading-gradient {
 .contact-social-handle {
   font-family: var(--font-mono), monospace;
   font-size: 13.5px;
-  color: #67e8f9;
+  color: var(--accent);
   display: inline-flex;
   align-items: center;
   gap: 6px;
   text-align: right;
   overflow-wrap: anywhere;
-}
-
-html[data-theme='light'] .contact-social-handle {
-  color: #0369a1;
 }
 
 /* Tablet & Small Desktop (<= 1023px) */
