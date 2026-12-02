@@ -41,7 +41,6 @@ import { SkillIcon, getBrandAccent } from './SkillIcon';
 import { SkyShift } from './SkyShift';
 
 const COMMIT_HASHES = ['a1f9c02', '7e4b21d', '3c08d5a'];
-const ROLES = ['AI Engineer', 'Developer', 'Researcher'] as const;
 
 export function PortfolioClient({ githubData }: { githubData: GitHubOverview }) {
   const [dark, setDark] = useState(true);
@@ -49,7 +48,6 @@ export function PortfolioClient({ githubData }: { githubData: GitHubOverview }) 
   const [videoAllowed, setVideoAllowed] = useState(true);
   const [copied, setCopied] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [roleIdx, setRoleIdx] = useState(0);
   const [isDesktopPointer, setIsDesktopPointer] = useState(false);
   const [hoveredSkill, setHoveredSkill] = useState<{ name: string; relatedIds: string[] } | null>(null);
   const [pinnedSkill, setPinnedSkill] = useState<{ name: string; relatedIds: string[] } | null>(null);
@@ -100,14 +98,6 @@ export function PortfolioClient({ githubData }: { githubData: GitHubOverview }) 
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
   }, []);
-
-  useEffect(() => {
-    if (reduced) return;
-    const id = setInterval(() => {
-      setRoleIdx((prev) => (prev + 1) % ROLES.length);
-    }, 2600);
-    return () => clearInterval(id);
-  }, [reduced]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -201,27 +191,13 @@ export function PortfolioClient({ githubData }: { githubData: GitHubOverview }) 
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="eyebrow eyebrow-pill">
-                    {reduced ? (
-                      heroContent.eyebrow
-                    ) : (
-                      <span className="role-rotator" aria-label={heroContent.eyebrow}>
-                        {ROLES.map((role, idx) => (
-                          <span key={role} className="role-rotator-item">
-                            <span
-                              className={idx === roleIdx ? 'role-word is-active' : 'role-word'}
-                            >
-                              {role}
-                            </span>
-                            {idx < ROLES.length - 1 && (
-                              <span className="role-sep" aria-hidden="true">
-                                ·
-                              </span>
-                            )}
-                          </span>
-                        ))}
-                      </span>
-                    )}
+                  <span className="eyebrow eyebrow-pill hero-highlight-pill" aria-label={heroContent.eyebrow}>
+                    <span className="hero-pill-dot" aria-hidden="true" />
+                    <span className="hero-pill-highlight">{heroContent.roleHighlight}</span>
+                    <span className="role-sep" aria-hidden="true">
+                      ·
+                    </span>
+                    <span className="hero-pill-secondary">{heroContent.roleSecondary}</span>
                   </span>
                 </motion.div>
 
@@ -261,6 +237,7 @@ export function PortfolioClient({ githubData }: { githubData: GitHubOverview }) 
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.44, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
                 >
+                  <span className="hero-inline-highlight">{heroContent.introLead}</span>{' '}
                   {heroContent.intro}
                 </motion.p>
 

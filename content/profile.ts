@@ -93,12 +93,15 @@ export const profile: Profile = {
 };
 
 export const heroContent = {
-  eyebrow: 'AI Engineer · Developer · Researcher',
+  eyebrow: 'Developer & Researcher · AI Engineer',
+  roleHighlight: 'Developer & Researcher',
+  roleSecondary: 'AI Engineer',
   greeting: 'Built on curiosity.',
   headlineLead: 'Supriya',
   headlineAccent: 'Gali.',
+  introLead: 'Developer & Researcher',
   intro:
-    'I design and build intelligent systems, from machine learning models to automated workflows, and take them from concept to production.',
+    'building intelligent systems, from machine learning models to automated workflows, taking them from concept to production.',
   primaryCta: 'See my work',
   secondaryCta: 'Résumé',
   caption: 'Guntur, India',
@@ -372,8 +375,14 @@ export const certifications: CertificationItem[] = [
 ];
 
 export const contactContent = {
-  heading: "Let's talk.",
-  body: "I'm open to research collaborations, internships and engineering roles where AI meets real products. Leave a message below or email me directly.",
+  eyebrow: '09 // GET IN TOUCH',
+  headingLead: "Let's Build Something",
+  headingAccent: 'Unforgettable',
+  body: 'Open to AI/ML research collaborations, software engineering internships, and engineering roles where AI meets real products.',
+  emailButtonLabel: 'Email Me',
+  copyButtonLabel: 'Copy Email',
+  githubHandle: '@supriya-07G',
+  linkedinHandle: 'in/supriya-g-977388367',
 };
 
 export const featuredRepoNames = [

@@ -1109,34 +1109,24 @@ html[data-theme='light'] .skill-item.is-active .skill-icon-wrap {
   scroll-margin-top: 90px;
 }
 
+.contact-eyebrow {
+  color: #fb7185;
+}
+
+html[data-theme='light'] .contact-eyebrow {
+  color: #be123c;
+}
+
 .contact-card {
   position: relative;
   border-radius: 24px;
   border: 1px solid var(--line-strong);
   background:
-    radial-gradient(600px circle at 85% 15%, var(--accent-soft), transparent 60%),
-    radial-gradient(500px circle at 10% 90%, var(--gold-soft), transparent 60%),
+    radial-gradient(540px circle at 12% 20%, rgba(255, 107, 91, 0.12), transparent 60%),
+    radial-gradient(540px circle at 88% 35%, rgba(167, 139, 250, 0.14), transparent 60%),
     var(--panel);
-  padding: 44px 40px;
+  padding: 48px 44px;
   box-shadow: var(--shadow-card);
-}
-
-.contact-card h2 {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  font-size: clamp(36px, 5vw, 60px);
-  line-height: 1.05;
-  margin: 14px 0 14px;
-  color: var(--fg);
-}
-
-.contact-card p {
-  max-width: 520px;
-  font-size: 16px;
-  line-height: 1.68;
-  color: var(--muted);
-  margin: 0 0 26px;
 }
 
 /* Footer */
@@ -2089,32 +2079,47 @@ footer a:focus-visible {
   background: radial-gradient(ellipse at 50% 90%, rgba(255, 200, 118, 0.2), transparent 62%);
 }
 
-/* Hero Rotating Role & Curiosity Drift */
-.role-rotator {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
+/* Hero Developer & Researcher Highlight + Curiosity Drift */
+.hero-highlight-pill {
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--line));
+  background: color-mix(in srgb, var(--bg) 82%, var(--accent-soft));
+  box-shadow: 0 8px 26px -14px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
-.role-rotator-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+.hero-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+  flex-shrink: 0;
 }
 
-.role-word {
-  color: var(--muted);
-  transition: color 0.35s ease, text-shadow 0.35s ease;
-}
-
-.role-word.is-active {
+.hero-pill-highlight {
   color: var(--accent-strong);
-  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+  font-weight: 700;
+}
+
+.hero-pill-secondary {
+  color: var(--muted);
 }
 
 .role-sep {
   color: var(--subtle);
+}
+
+.hero-inline-highlight {
+  display: inline-block;
+  color: var(--accent-strong);
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 7px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    color-mix(in srgb, var(--gold) 14%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
 .curiosity-drift {
@@ -2228,163 +2233,167 @@ footer a:focus-visible {
   color: var(--fg);
 }
 
-/* Contact Message Form */
-.contact-centered {
-  display: flex;
-  flex-direction: column;
+/* Contact Split Layout */
+.contact-split-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 36px 48px;
   align-items: center;
-  text-align: center;
 }
 
-.contact-header-block {
+.contact-left {
+  min-width: 0;
+}
+
+.contact-split-heading {
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 18px;
+  color: var(--fg);
+}
+
+.contact-heading-gradient {
+  display: inline-block;
+  background: linear-gradient(95deg, #ff6b5b 0%, #e86aa7 48%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme='light'] .contact-heading-gradient {
+  background: linear-gradient(95deg, #d9483b 0%, #a23982 52%, #5b3cc4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.contact-split-lead {
+  max-width: 470px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+.contact-actions-row {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  max-width: 540px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.contact-display-heading {
-  font-size: clamp(46px, 7.6vw, 90px) !important;
-  line-height: 0.96 !important;
+.contact-btn-mail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 26px;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #ff6b4a 0%, #e65c8a 52%, #9a6bff 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 28px -10px rgba(230, 92, 138, 0.65);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 
-.contact-underline {
-  display: block;
-  width: 112px;
-  height: 4px;
-  border-radius: 999px;
-  margin: 6px 0 20px;
-  background: linear-gradient(90deg, var(--accent), var(--gold));
+.contact-btn-mail:hover,
+.contact-btn-mail:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 32px -10px rgba(230, 92, 138, 0.8);
 }
 
-.contact-lead {
-  margin: 0 0 28px !important;
-  max-width: 520px;
-  text-align: center;
+.contact-btn-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  color: var(--fg);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-.contact-form {
-  width: min(520px, 100%);
+.contact-btn-copy:hover,
+.contact-btn-copy:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.contact-email-mono {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 13.5px;
+  color: var(--subtle);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.contact-email-mono:hover,
+.contact-email-mono:focus-visible {
+  color: var(--fg);
+}
+
+.contact-right {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  text-align: left;
-}
-
-.contact-field input,
-.contact-field textarea {
+  gap: 14px;
   width: 100%;
-  min-height: 48px;
-  padding: 13px 16px;
-  border-radius: 10px;
+  min-width: 0;
+}
+
+.contact-social-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding: 18px 24px;
+  border-radius: 16px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 72%, transparent);
-  color: var(--fg);
-  font: inherit;
-  font-size: 14.5px;
-  line-height: 1.5;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
 }
 
-.contact-field textarea {
-  resize: vertical;
-  min-height: 126px;
+.contact-social-card:hover,
+.contact-social-card:focus-visible {
+  border-color: color-mix(in srgb, #67e8f9 45%, var(--line-strong));
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  transform: translateY(-2px);
 }
 
-.contact-field input::placeholder,
-.contact-field textarea::placeholder {
-  color: var(--subtle);
-}
-
-.contact-field input:focus,
-.contact-field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-}
-
-.contact-submit-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 6px;
-}
-
-.contact-submit-btn {
-  min-height: 44px;
-  min-width: 128px;
-  padding: 10px 24px;
-  border-radius: 6px;
-  border-bottom: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: var(--fg);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
+.contact-social-name {
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
-}
-
-.contact-submit-btn:hover:not(:disabled),
-.contact-submit-btn:focus-visible:not(:disabled) {
-  background: var(--accent);
-  color: var(--bg);
-  transform: translateY(-1px);
-}
-
-.contact-submit-btn:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-.contact-status {
-  margin-top: 8px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  font-size: 13.5px;
-  line-height: 1.55;
-}
-
-.contact-status p {
-  margin: 0;
   color: var(--fg);
+  flex-shrink: 0;
 }
 
-.contact-status.is-success {
-  border-color: color-mix(in srgb, var(--emerald) 45%, transparent);
-  background: color-mix(in srgb, var(--emerald) 10%, transparent);
-}
-
-.contact-status.is-info {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: var(--accent-soft);
-}
-
-.contact-status.is-error {
-  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-  background: var(--gold-soft);
-}
-
-.contact-meta-footer {
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  width: min(520px, 100%);
-  display: flex;
-  flex-direction: column;
+.contact-social-handle {
+  font-family: var(--font-mono), monospace;
+  font-size: 13.5px;
+  color: #67e8f9;
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
-.contact-email-line {
-  display: inline-block;
-  margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(20px, 2.8vw, 28px);
-  color: var(--accent);
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
-  transition: color 0.2s ease, transform 0.2s ease;
+html[data-theme='light'] .contact-social-handle {
+  color: #0369a1;
 }
 
 /* Tablet & Small Desktop (<= 1023px) */
@@ -2423,8 +2432,10 @@ footer a:focus-visible {
 
 @media (max-width: 900px) {
   .research-card-body,
-  .bento-featured-split {
+  .bento-featured-split,
+  .contact-split-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 
@@ -2480,6 +2491,9 @@ footer a:focus-visible {
   }
   .contact-card {
     padding: 28px 20px;
+  }
+  .contact-social-card {
+    padding: 16px 18px;
   }
   .git-timeline-list {
     padding-left: 26px;
