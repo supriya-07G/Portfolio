@@ -1,1 +1,1 @@
-# Supriya Gali — Portfolio
+# Supriya Gali  -  Portfolio
