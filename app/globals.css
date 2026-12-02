@@ -1975,6 +1975,172 @@ footer a:focus-visible {
   border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
+/* Experience Organization Logos & Multi-Role Progression */
+.exp-header-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 12px 0 14px;
+}
+
+.exp-header-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.exp-header-text h3 {
+  margin: 0 0 3px;
+}
+
+.exp-header-text .timeline-org {
+  margin: 0;
+}
+
+.exp-location-line {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.exp-logo-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.exp-logo-light {
+  background: #ffffff;
+  border-color: rgba(24, 28, 40, 0.14);
+}
+
+.exp-logo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.exp-logo-img-cover {
+  object-fit: cover;
+  padding: 3px;
+}
+
+.exp-logo-img-contain {
+  object-fit: contain;
+  padding: 7px;
+}
+
+.exp-present-badge {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--emerald) 14%, transparent);
+  color: var(--emerald);
+  border: 1px solid color-mix(in srgb, var(--emerald) 38%, transparent);
+  flex-shrink: 0;
+}
+
+.exp-subroles {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 6px;
+  padding-left: 14px;
+}
+
+.exp-subrole-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-left: 20px;
+}
+
+.exp-subrole-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 3.5px;
+  top: 15px;
+  bottom: -18px;
+  width: 2px;
+  background: var(--line-strong);
+  border-radius: 2px;
+}
+
+.exp-subrole-dot {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--subtle);
+  border: 2px solid var(--panel-solid);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.exp-subrole-dot.is-current {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.exp-subrole-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.exp-subrole-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.exp-subrole-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.exp-subrole-period {
+  margin: 3px 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.exp-subrole-bullets {
+  margin-top: 10px;
+}
+
+.exp-skills-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.exp-skills-diamond {
+  color: var(--accent);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
 /* Skills Constellation Connectors */
 .skill-cat-cell {
   display: flex;

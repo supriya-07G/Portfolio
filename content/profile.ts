@@ -47,12 +47,26 @@ export interface ProjectItem {
   caseStudy: CaseStudyContent;
 }
 
+export type ExperienceLogoKey = 'ecosave' | 'gdg' | 'seds' | 'ibm';
+
+export interface ExperienceSubRole {
+  role: string;
+  period: string;
+  current?: boolean;
+  bullets?: string[];
+}
+
 export interface ExperienceItem {
+  logo: ExperienceLogoKey;
   period: string;
   role: string;
   organization: string;
+  employmentType?: string;
   location?: string;
-  bullets: string[];
+  current?: boolean;
+  skillsSummary?: string;
+  bullets?: string[];
+  roles?: ExperienceSubRole[];
 }
 
 export interface EducationItem {
@@ -257,24 +271,63 @@ export const projects: ProjectItem[] = [
 
 export const experience: ExperienceItem[] = [
   {
-    period: 'Jun 2026 to present',
-    role: 'AI Intern',
+    logo: 'ecosave',
+    period: 'Jun 2026 – Present · 7 mos',
+    role: 'AI & Automation Intern',
     organization: 'EcoSave Home Solutions',
-    location: 'Remote',
+    employmentType: 'Internship',
+    location: 'North Chelmsford, MA, United States · Remote',
+    current: true,
     bullets: [
       'Built and shipped production applications on REST APIs, Supabase, OAuth and cloud infrastructure.',
       'Automated customer outreach over SMS, email and WhatsApp.',
       'Built AI agents with RAG, agent memory and Playwright to take over manual multi-step operations.',
       'Secured the systems with row-level security, role-based access, webhook verification and fault-tolerant background workers.',
     ],
+    skillsSummary: 'AI agent workflow design, Data Analysis and +17 skills',
   },
   {
-    period: '2026 to 2027',
-    role: 'AI & ML Lead',
-    organization: 'Google Developer Groups on Campus, VIT-AP',
-    bullets: [
-      'Lead the AI/ML vertical: workshops, hands-on sessions and peer learning across the campus developer community.',
+    logo: 'gdg',
+    period: '1 yr 7 mos',
+    role: 'Google Developer Groups, VIT-AP',
+    organization: 'Google Developer Groups, VIT-AP',
+    current: true,
+    roles: [
+      {
+        role: 'GDG Campus Organiser',
+        period: 'Nov 2026 – Present · 2 mos',
+        current: true,
+      },
+      {
+        role: 'AI/ML & Data Analytics Team Lead',
+        period: 'Nov 2026 – Present · 2 mos',
+        current: true,
+        bullets: [
+          'Lead the AI/ML and Data Analytics vertical: workshops, hands-on sessions, and peer learning across the campus developer community.',
+        ],
+      },
+      {
+        role: 'AI/ML & Data Analytics Team Member',
+        period: 'Jun 2025 – Nov 2026 · 1 yr 6 mos',
+      },
     ],
+  },
+  {
+    logo: 'seds',
+    period: 'Apr 2025 – Jun 2026 · 1 yr 3 mos',
+    role: 'Member',
+    organization: 'SEDS VIT-AP',
+    location: 'Research Team',
+    skillsSummary: 'Machine Learning, Model Evaluation, Response Optimization and +1 skill',
+  },
+  {
+    logo: 'ibm',
+    period: 'Aug 2025 – Sep 2025 · 2 mos',
+    role: 'Web Development Intern',
+    organization: 'IBM',
+    employmentType: 'Internship',
+    location: 'India',
+    bullets: ['Training and project-based internship.'],
   },
 ];
 

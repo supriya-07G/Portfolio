@@ -28,6 +28,7 @@ import { CaseStudyPanel } from './CaseStudyPanel';
 import { CommandPalette } from './CommandPalette';
 import { ContactSection } from './ContactSection';
 import { CursorGlow } from './CursorGlow';
+import { ExperienceLogo } from './ExperienceLogos';
 import { GitHubSection } from './GitHubSection';
 import { HeroBackdrop } from './HeroBackdrop';
 import { Navbar } from './Navbar';
@@ -40,7 +41,7 @@ import { SgMonogram } from './SgMonogram';
 import { SkillIcon, getBrandAccent } from './SkillIcon';
 import { SkyShift } from './SkyShift';
 
-const COMMIT_HASHES = ['a1f9c02', '7e4b21d', '3c08d5a'];
+const COMMIT_HASHES = ['a1f9c02', '7e4b21d', '5b8e42f', '3c08d5a'];
 
 export function PortfolioClient({ githubData }: { githubData: GitHubOverview }) {
   const [dark, setDark] = useState(true);
@@ -585,7 +586,7 @@ export function PortfolioClient({ githubData }: { githubData: GitHubOverview }) 
                 {experience.map((item, idx) => (
                   <motion.article
                     className="timeline-item git-timeline-item"
-                    key={`${item.role}-${item.period}`}
+                    key={`${item.organization}-${item.role}`}
                     initial={reduced ? false : { opacity: 0.25, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 'some' }}
@@ -603,15 +604,82 @@ export function PortfolioClient({ githubData }: { githubData: GitHubOverview }) 
                         </span>
                         <span className="timeline-period">{item.period}</span>
                       </div>
-                      {item.location && <span className="timeline-kind">{item.location}</span>}
+                      {item.current && !item.roles && (
+                        <span className="exp-present-badge">Present</span>
+                      )}
+                      {!item.current && item.location && (
+                        <span className="timeline-kind">{item.location}</span>
+                      )}
                     </div>
-                    <h3>{item.role}</h3>
-                    <p className="timeline-org">{item.organization}</p>
-                    <ul className="timeline-bullets">
-                      {item.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
+
+                    <div className="exp-header-row">
+                      <ExperienceLogo logo={item.logo} />
+                      <div className="exp-header-text">
+                        {item.roles ? (
+                          <>
+                            <h3>{item.organization}</h3>
+                            <p className="timeline-org">{item.period}</p>
+                          </>
+                        ) : (
+                          <>
+                            <h3>{item.role}</h3>
+                            <p className="timeline-org">
+                              {item.organization}
+                              {item.employmentType ? ` · ${item.employmentType}` : ''}
+                            </p>
+                            {item.location && item.current && (
+                              <p className="exp-location-line">{item.location}</p>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </div>
+
+                    {item.roles && (
+                      <div className="exp-subroles">
+                        {item.roles.map((sub) => (
+                          <div className="exp-subrole-item" key={`${sub.role}-${sub.period}`}>
+                            <span
+                              className={`exp-subrole-dot ${sub.current ? 'is-current' : ''}`}
+                              aria-hidden="true"
+                            />
+                            <div className="exp-subrole-body">
+                              <div className="exp-subrole-top">
+                                <h4 className="exp-subrole-title">{sub.role}</h4>
+                                {sub.current && (
+                                  <span className="exp-present-badge">Present</span>
+                                )}
+                              </div>
+                              <p className="exp-subrole-period">{sub.period}</p>
+                              {sub.bullets && sub.bullets.length > 0 && (
+                                <ul className="timeline-bullets exp-subrole-bullets">
+                                  {sub.bullets.map((bullet) => (
+                                    <li key={bullet}>{bullet}</li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {item.bullets && item.bullets.length > 0 && (
+                      <ul className="timeline-bullets">
+                        {item.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {item.skillsSummary && (
+                      <p className="exp-skills-line">
+                        <span className="exp-skills-diamond" aria-hidden="true">
+                          ◆
+                        </span>
+                        <span>{item.skillsSummary}</span>
+                      </p>
+                    )}
                   </motion.article>
                 ))}
               </div>
